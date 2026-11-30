@@ -1,5 +1,9 @@
 # GLP-1 Obesity Evidence Toolkit
 
+**Live app: https://xxxisuuu.github.io/glp1-obesity-evidence-toolkit/** (sample-size calculator and NMA explorer, running in your browser with shinylive)
+
+![Network meta-analysis forest plot](figures/nma_forest.png)
+
 An R project that works through two questions a sponsor would ask before
 starting a Phase 3 obesity trial in the GLP-1 / dual-agonist space:
 
@@ -13,7 +17,8 @@ sponsors, in particular
 [Certara's CODEX GLP-1 outcomes database](https://www.certara.com/fact-sheet/weight-loss-glp-1-clinical-outcomes-database-fact-sheet/)
 and [IQVIA's obesity trials coverage](https://www.iqvia.com/blogs/2026/02/obesity-clinical-trials).
 The full study design (Phase 3 RCT plus a competitor network meta-analysis)
-is written up in [`project-design.md`](project-design.md). This repo has the
+is written up in [`project-design.md`](project-design.md), a mock design
+written as a portfolio exercise (there is no sponsor or real program). This repo has the
 code that goes with it.
 
 ## Repository layout
@@ -31,6 +36,7 @@ analysis/
   report.Rmd                   HTML report combining both analyses
 shiny/
   app.R                        Sample-size calculator + NMA explorer
+figures/                       Forest and SUCRA plots (rebuilt by GitHub Actions)
 ```
 
 ## Quick start

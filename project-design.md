@@ -1,12 +1,14 @@
 # Project Design: Phase 3 Pivotal Trial and Competitor Network Meta-Analysis for a GLP-1 Obesity Therapy
 
-2026-09-20 · Project Lead: Sue
+2026-09-20 · Chang Su
+
+> **Note:** this is a mock design written as a portfolio exercise. There is no sponsor, candidate drug or project team; the roles below describe how the work would be split on a real program. The code in this repository implements the sample-size and NMA pieces on published data.
 
 ## Project Overview
 
 This project designs a "dual-track evidence generation" plan for a candidate GLP-1 receptor agonist (or GLP-1/GIP dual-agonist) in the obesity indication. Track 1 is a Phase 3 confirmatory randomized controlled trial (RCT) supporting regulatory registration; Track 2 is a competitor network meta-analysis (NMA) aimed at payer/reimbursement negotiations. The two tracks advance in parallel and are evidentially complementary: the RCT addresses the internal-validity question of "is the drug efficacious and safe," while the NMA addresses the external-comparison question of "how does it rank against existing and pipeline competitors." Together they support the full evidence chain from FDA/NMPA registration through post-launch reimbursement negotiations.
 
-I serve as Lead Biostatistician / Statistical Consultant on this project, responsible for statistical methodology design, SAP authorship, NMA methodological oversight, and cross-functional coordination with the clinical, regulatory affairs, and HEOR teams. The target indication is long-term weight management in adults with obesity/overweight and at least one weight-related comorbidity.
+In this exercise I write from the position of the Lead Biostatistician / Statistical Consultant, who would be responsible for statistical methodology design, SAP authorship, NMA methodological oversight, and cross-functional coordination with the clinical, regulatory affairs, and HEOR teams. The target indication is long-term weight management in adults with obesity/overweight and at least one weight-related comorbidity.
 
 | Dimension | Part A: Phase 3 Pivotal RCT | Part B: Network Meta-Analysis |
 |---|---|---|
@@ -190,7 +192,7 @@ Part A (RCT) and Part B (NMA) are not two isolated projects but a progressive ev
 
 | Role | Responsibilities |
 |---|---|
-| Lead Biostatistician / Statistical Consultant (myself) | Statistical methodology design, SAP/NMA analysis plan authorship, cross-functional coordination, regulatory communication support |
+| Lead Biostatistician / Statistical Consultant (the role this document is written from) | Statistical methodology design, SAP/NMA analysis plan authorship, cross-functional coordination, regulatory communication support |
 | Statistical Programmer | SDTM/ADaM dataset programming, TLF production, CDISC compliance |
 | Clinical Trial Physician | Protocol medical content, safety event adjudication, DSMB communication |
 | Epidemiologist / HEOR Lead | NMA evidence search and screening, health economics model integration |
