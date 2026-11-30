@@ -1,0 +1,50 @@
+name: Deploy shinylive app to GitHub Pages
+# shiny/app.R reads ../R and ../data; stage them next to the app (lib/, data/) and point the paths there
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::shinylive
+      - name: Stage app files
+        run: |
+          mkdir -p _app/lib _app/data
+          sed 's#"\.\./R/#"lib/#; s#"\.\./data/#"data/#' shiny/app.R > _app/app.R
+          cp R/*.R _app/lib/
+          cp data/glp1_trials_armlevel.csv _app/data/
+      - name: Export to static site
+        run: shinylive::export("_app", "_site")
+        shell: Rscript {0}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

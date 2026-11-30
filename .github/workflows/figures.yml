@@ -1,0 +1,37 @@
+name: figures
+# reruns the NMA and commits the forest and SUCRA plots used in the README
+on:
+  push:
+    branches: [main]
+    paths: ["R/**", "analysis/**", "data/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::ggplot2
+            any::MASS
+            any::scales
+      - run: Rscript analysis/02_nma_analysis.R
+        env:
+          SAVE_OUTPUTS: "1"
+      - name: Commit figures if changed
+        run: |
+          mkdir -p figures
+          cp analysis/output/forest_plot.png figures/nma_forest.png
+          cp analysis/output/sucra_plot.png figures/nma_sucra.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add figures
+          git diff --cached --quiet || (git commit -m "Update NMA figures" && git push)
