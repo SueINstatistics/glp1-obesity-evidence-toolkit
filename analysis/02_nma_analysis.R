@@ -40,7 +40,7 @@ print(sc, row.names = FALSE, digits = 3)
 fd$treatment <- factor(fd$treatment, levels = fd$treatment[order(fd$estimate)])
 p_forest <- ggplot(fd, aes(x = estimate, y = treatment)) +
   geom_vline(xintercept = 0, linetype = "dashed", color = "grey50") +
-  geom_errorbarh(aes(xmin = lower, xmax = upper), height = 0.15) +
+  geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.15, orientation = "y") +
   geom_point(size = 2.5) +
   labs(x = "% body weight change vs Placebo (percentage points, 95% CI)",
        y = NULL,
