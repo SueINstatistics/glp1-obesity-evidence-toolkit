@@ -137,7 +137,7 @@ server <- function(input, output, session) {
     fd$treatment <- factor(fd$treatment, levels = fd$treatment[order(fd$estimate)])
     ggplot(fd, aes(x = estimate, y = treatment)) +
       geom_vline(xintercept = 0, linetype = "dashed", color = "grey50") +
-      geom_errorbarh(aes(xmin = lower, xmax = upper), height = 0.15) +
+      geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.15, orientation = "y") +
       geom_point(size = 2.5) +
       labs(x = paste0("% body weight change vs ", input$reference, " (pp, 95% CI)"), y = NULL) +
       theme_minimal(base_size = 12)
