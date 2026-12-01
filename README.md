@@ -1,6 +1,6 @@
 # GLP-1 Obesity Evidence Toolkit
 
-**Live app: https://xxxisuuu.github.io/glp1-obesity-evidence-toolkit/** (sample-size calculator and NMA explorer, running in your browser with shinylive)
+**Live app: https://sueinstatistics.github.io/glp1-obesity-evidence-toolkit/** (sample-size calculator and NMA explorer, running in your browser with shinylive)
 
 ![Network meta-analysis forest plot](figures/nma_forest.png)
 
